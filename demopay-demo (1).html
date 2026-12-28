@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BharatWallet Demo (DEMO)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}
+:root{
+  --navy:#06163f; --blue:#0b4fd8; --royal:#2b5cff; --cyan:#22c7e8;
+  --bg:#eef4ff; --card:#fff; --text:#10254a; --muted:#5a6b8c; --line:#dce7fb;
+}
+[data-theme="dark"]{--bg:#070f24;--card:#10193b;--text:#eaf1ff;--muted:#9aa8c7;--line:#223363}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Inter",system-ui,sans-serif;background:var(--bg);color:var(--text);transition:background .3s,color .3s}
+h1,h2,h3{font-family:"Poppins",system-ui,sans-serif;color:var(--navy);margin-top:0}
+[data-theme="dark"] h1,[data-theme="dark"] h2,[data-theme="dark"] h3{color:#fff}
+.bar{background:#ffd84d;text-align:center;padding:9px;font-weight:700;font-size:13px;color:#4a3b00}
+.brand{background:var(--navy);padding:16px 20px;display:flex;gap:14px;align-items:center;justify-content:center}
+.brand .mark{background:#0d2257;border-radius:12px;padding:6px 14px;font-size:30px;font-weight:900;line-height:1}
+.brand .mark span:first-child{color:#ff6a13}.brand .mark span:last-child{color:#13b56a}
+.brand .name{color:#fff;font-size:22px;font-weight:800;font-family:"Poppins"}
+.brand .name em{color:#2b9bff;font-style:normal}
+.brand .tag{color:#9aa8c7;font-size:11px;font-weight:700;letter-spacing:2px}
+nav{position:sticky;top:0;z-index:5;background:var(--navy);box-shadow:0 4px 18px #06163f40;display:flex;gap:4px;flex-wrap:wrap;justify-content:center;padding:10px}
+nav button{background:transparent;border:1px solid #2a3a66;color:#d6e2ff;font-size:13px;padding:8px 14px}
+nav button:hover{background:#13224f;border-color:#3b5bd6}
+button{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:600;cursor:pointer;font-family:"Inter";transition:.2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.12);box-shadow:0 8px 18px #0b4fd84a}
+button:active{transform:scale(.96)}
+button.ghost{background:transparent;border:2px solid #fff;color:#fff}
+button.ghost:hover{background:#ffffff22}
+button:disabled{cursor:not-allowed;opacity:.55;transform:none;box-shadow:none}
+main{max-width:920px;margin:24px auto;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:0 10px 36px #0b4fd81a}
+.fadeIn{animation:fadeIn .4s}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+label{display:block;margin:14px 0;font-weight:600;font-size:14px;color:var(--muted)}
+input{width:100%;padding:11px 12px;margin-top:5px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);font-family:"Inter";font-size:14px}
+input:focus{outline:2px solid var(--cyan)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+table{width:100%;border-collapse:collapse}
+td{padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+footer{background:var(--navy);color:#9aa8c7;padding:30px 16px 0;margin-top:32px}
+.fgrid{max-width:920px;margin:0 auto;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid #1c2c56}
+.fcol a{display:block;color:#c4d2f3;text-decoration:none;font-size:13px;margin:6px 0;background:none;padding:0;font-weight:500}
+.fcol a:hover{color:#fff;text-decoration:underline}
+.fcol h4{color:#fff;font-size:13px;letter-spacing:1px;margin-bottom:8px}
+.fbottom{text-align:center;font-size:12px;padding:14px 0;color:#7b8ab0}
+
+.hero{position:relative;border-radius:22px;overflow:hidden;margin-bottom:28px;min-height:360px;display:flex;align-items:center;background:var(--navy)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;color:transparent}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#06163fee 40%,#06163f66 75%,#06163f22)}
+.hero .hc{position:relative;z-index:1;padding:40px;color:#fff;max-width:520px}
+.hero h1{color:#fff;font-size:28px;line-height:1.25;margin-bottom:10px;animation:rise .6s both}
+.hero p{color:#cfe0ff;margin-bottom:20px;font-weight:500;letter-spacing:.5px;animation:rise .6s .1s both}
+.hero .row{animation:rise .6s .2s both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:16px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;transition:.25s;animation:fadeIn .5s both}
+.tile:hover{transform:translateY(-4px);box-shadow:0 12px 26px #0b4fd826;border-color:var(--royal)}
+.tile svg{width:28px;height:28px;stroke:var(--blue);fill:none;stroke-width:2;display:block;margin-bottom:8px}
+.tile img{width:100%;height:110px;object-fit:cover;border-radius:10px;margin-bottom:10px}
+.cc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center;transition:.25s}
+.cc:hover{transform:translateY(-4px);box-shadow:0 12px 26px #0b4fd826;border-color:var(--royal)}
+.cc svg{width:28px;height:28px;stroke:var(--blue);fill:none;stroke-width:2;margin-bottom:8px}
+.badge{display:inline-block;background:#ffd84d;color:#5a4400;font-size:10px;font-weight:700;border-radius:6px;padding:3px 8px;margin-top:8px;letter-spacing:.5px}
+
+.steps4{display:flex;justify-content:space-between;margin-bottom:20px;font-size:12px;color:var(--muted);font-weight:600}
+.steps4 span{padding-bottom:6px;border-bottom:3px solid var(--line);flex:1;text-align:center}
+.steps4 span.on{color:var(--blue);border-color:var(--blue)}
+.prog{height:7px;background:var(--line);border-radius:8px;margin-bottom:4px;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:8px;animation:grow .6s}
+@keyframes grow{from{width:0}}
+
+details{border-bottom:1px solid var(--line);padding:12px 0;cursor:pointer}
+details summary{font-weight:600}
+.chart{display:flex;gap:14px;align-items:flex-end;height:130px;margin-top:12px}
+.chart div{flex:1;background:linear-gradient(180deg,var(--royal),var(--blue));border-radius:8px 8px 0 0;color:#fff;text-align:center;font-size:12px;animation:up .7s}
+@keyframes up{from{height:0}}
+
+.themeBtn{position:fixed;top:14px;right:14px;z-index:9;background:var(--navy);color:#fff;border-radius:20px;padding:8px 14px;font-size:13px}
+.stat{font-size:30px;font-weight:800;color:var(--blue);font-family:"Poppins"}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:11px 20px;border-radius:10px;opacity:0;transition:.3s;z-index:9;font-size:14px}
+.toast.show{opacity:1}
+.skel{background:linear-gradient(90deg,var(--line) 25%,#f0f4fc 37%,var(--line) 63%);background-size:400% 100%;animation:sk 1.2s infinite;border-radius:8px;height:16px;margin:10px 0}
+@keyframes sk{0%{background-position:100% 50%}100%{background-position:0 50%}}
+
+.dash{display:grid;grid-template-columns:170px 1fr;gap:20px}
+.dash nav.side{position:static;flex-direction:column;background:var(--bg);border-radius:14px;padding:14px 8px;box-shadow:none;justify-content:flex-start}
+.dash nav.side button{color:var(--text);border:none;text-align:left;width:100%;background:transparent}
+.dash nav.side button:hover{background:#dce7fb}
+@media(max-width:620px){.dash{grid-template-columns:1fr}.hero{min-height:300px}.hero .hc{padding:24px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<button class="themeBtn" onclick="toggleTheme()">🌙 / ☀️ Theme</button>
+<div class="toast" id="toast"></div>
+<div class="bar">DEMO ONLY: ye asli service nahi hai. Koi data save ya send nahi hota.</div>
+<div class="brand">
+  <div class="mark"><span>&rsaquo;</span><span>&rsaquo;</span></div>
+  <div>
+    <div class="name">Bharat<em>Wallet</em></div>
+    <div class="tag">BUSINESS WALLET · INDEPENDENT DEMO</div>
+  </div>
+</div>
+<nav>
+<button onclick="go('home')">Home</button>
+<button onclick="go('track')">Track</button>
+<button onclick="go('about')">About Us</button>
+<button onclick="go('contact')">Contact Us</button>
+<button onclick="go('plan')">Apply Now</button>
+<button onclick="go('privacy')">Privacy</button>
+<button onclick="go('terms')">Terms</button>
+<button onclick="go('admin')">Admin (demo)</button>
+<button onclick="go('chat')">Chat (demo)</button>
+</nav>
+<main id="app"></main>
+<footer>
+  <div class="fgrid">
+    <div class="fcol">
+      <h4>BHARATWALLET</h4>
+      <p style="font-size:12px;max-width:220px;color:#8ea0cc">An independent, fictional fintech-style demo project. Not affiliated with any bank or payment company.</p>
+    </div>
+    <div class="fcol"><h4>NAVIGATE</h4>
+      <a href="#" onclick="go('home');return false">Home</a>
+      <a href="#" onclick="go('about');return false">About Us</a>
+      <a href="#" onclick="go('contact');return false">Contact Us</a>
+    </div>
+    <div class="fcol"><h4>LEGAL</h4>
+      <a href="#" onclick="go('privacy');return false">Privacy Policy</a>
+      <a href="#" onclick="go('terms');return false">Terms &amp; Conditions</a>
+    </div>
+    <div class="fcol"><h4>SUPPORT (DEMO, NOT REAL)</h4>
+      <a href="javascript:void(0)" onclick="showToast('Fictional demo link — no real chat opens')">WhatsApp Support</a>
+      <a href="javascript:void(0)" onclick="showToast('Fictional demo link — no real chat opens')">Telegram Support</a>
+    </div>
+  </div>
+  <div class="fbottom">
+    No real details. Use dummy information only. Do not enter actual Aadhaar, PAN, bank or UPI details.<br>
+    For entertainment purposes only. &copy; BharatWallet Demo.
+  </div>
+</footer>
+<script>
+// ---------- images (Unsplash, hotlinked, Unsplash License) ----------
+const IMG = {
+  hero: 'https://images.unsplash.com/photo-1764193910657-ec5ff9b44b14?fm=jpg&q=70&w=1400&auto=format&fit=crop',
+  shop: 'https://images.unsplash.com/photo-1766731574115-78e623815124?fm=jpg&q=70&w=800&auto=format&fit=crop',
+  tablet: 'https://images.unsplash.com/photo-1753161029695-f1d1e6881257?fm=jpg&q=70&w=800&auto=format&fit=crop',
+  market: 'https://images.unsplash.com/photo-1659359506600-064ece5af8a4?fm=jpg&q=70&w=1200&auto=format&fit=crop'
+};
+
+// ---------- state ----------
+let plan = 'With PAN';
+let bankSkipped = false;
+
+// ---------- small helpers ----------
+const field = (l, v) => `<label>${l}<input value="${v}" disabled></label>`;
+const btn = (t, p, cls) => `<button class="${cls||''}" onclick="go('${p}')">${t}</button>`;
+const table = r => `<table>${r.map(x => `<tr><td>${x[0]}</td><td><b>${x[1]}</b></td></tr>`).join('')}</table>`;
+const section = (title, rows, editPage) => `<h2 style="margin-top:22px">${title}</h2>${table(rows)}<div class="row">${btn('Edit', editPage)}</div>`;
+const icon = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+
+const personRows = () => [['Full Name','Sample User'],['Date of Birth','01-01-2000'],['Mobile Number','00000-00000']];
+const idRows = () => [
+  ['Full Name','Sample User'],['Date of Birth','01-01-2000'],
+  ['Aadhaar Test Reference','TEST-AADHAAR-001'],
+  ...(plan === 'With PAN' ? [['PAN Test Reference','TEST-PAN-001']] : [])
+];
+const bankRows = () => [['Bank Name','Sample Bank'],['Account Holder Name','Sample User'],['Account Number','TEST-ACCOUNT'],['IFSC Code','TEST-IFSC'],['UPI ID','TEST-UPI']];
+
+const tiles = a => `<div class="grid">${a.map((x,i)=>`<div class="tile" style="animation-delay:${i*.08}s">${x[2]?`<img src="${x[2]}" alt="${x[0]}" loading="lazy">`:x[3]||''}<b>${x[0]}</b><br><small>${x[1]}</small></div>`).join('')}</div>`;
+const contactCard = (ic, title, sub) => `<div class="cc">${ic}<b>${title}</b><br><small>${sub}</small><br><span class="badge">DEMO ONLY · NOT A REAL CONTACT</span><br><button disabled style="margin-top:10px">Open Chat (disabled)</button></div>`;
+const waIcon = icon('M4 20l1.4-4.1A8 8 0 1112 20a7.9 7.9 0 01-4-1.1z');
+const tgIcon = icon('M3 11l17-7-5 17-5-6-7-4z');
+
+// ---------- pages ----------
+const pages = {
+
+home: () => `
+<div class="hero">
+  <img src="${IMG.hero}" alt="Indian trader at a small business stall, representative small-business photography" loading="lazy">
+  <div class="hc">
+    <h1>APPLY FOR BHARATWALLET BUSINESS WALLET</h1>
+    <p>MAKE AND GROW YOUR BUSINESS</p>
+    <div class="row">${btn('Apply Now','plan')}${btn('Learn More','about','ghost')}</div>
+  </div>
+</div>
+
+<h2>How It Works</h2>
+${tiles([
+  ['1. Choose a Plan','Pick With PAN or Without PAN (sample)', null, icon('M4 12h14M13 6l6 6-6 6')],
+  ['2. Fill Sample Details','Locked demo data only, nothing is typed or saved', null, icon('M9 12h6M9 16h6M9 8h6M5 4h14v16H5z')],
+  ['3. Review & Submit','Check every section, then submit the demo application', null, icon('M5 13l4 4L19 7')]
+])}
+
+<h2 style="margin-top:26px">Why Choose BharatWallet (demo)</h2>
+${tiles([
+  ['Guided Flow','A clear, step-by-step demo application journey', null, icon('M4 12h14M13 6l6 6-6 6')],
+  ['Premium Design','Blue-and-white fintech-inspired visual language', null, icon('M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z')],
+  ['Only Sample Data','No real Aadhaar, PAN, bank or UPI details are ever collected', null, icon('M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z')],
+  ['Admin Preview','A sample dashboard shows how an admin view could look', null, icon('M4 4h16v16H4zM4 9h16M9 4v16')]
+])}
+
+<h2 style="margin-top:26px">Demo Stats (sample data)</h2>
+<div class="grid">
+  <div class="tile"><div class="stat" data-to="120">0</div><small>Sample Applications</small></div>
+  <div class="tile"><div class="stat" data-to="4">0</div><small>Steps in the Demo Flow</small></div>
+  <div class="tile"><div class="stat" data-to="100">0</div><small>% Fictional Data</small></div>
+</div>
+
+<h2 style="margin-top:26px">FAQ</h2>
+<details><summary>Kya ye asli wallet hai?</summary><p>Nahi — ye sirf ek design/UI demo hai, koi asli wallet ya financial account nahi banta.</p></details>
+<details><summary>Kya mera data kahin save hota hai?</summary><p>Nahi — saare fields locked sample values dikhate hain; kuch type, save ya bheja nahi jata.</p></details>
+<details><summary>Kya payment lagta hai?</summary><p>Nahi — is demo mein payment page poori tarah hata diya gaya hai.</p></details>
+
+<h2 style="margin-top:26px">NEED HELP? WE'RE HERE FOR YOU</h2>
+<p style="color:var(--muted)">Connect with our support channels. (All fictional &amp; non-functional in this demo.)</p>
+<div class="grid">
+${contactCard(waIcon,'Support Team','Demo Only')}
+${contactCard(waIcon,'Support Team','Demo Only')}
+${contactCard(tgIcon,'Support Team','Demo Only')}
+${contactCard(tgIcon,'Support Team','Demo Only')}
+</div>
+`,
+
+plan: () => `
+<h2>Choose Your Plan</h2>
+<div class="grid">
+  <div class="tile" style="border-color:${plan==='With PAN'?'var(--royal)':'var(--line)'}">
+    <h3>With PAN Plan</h3>
+    <p style="color:var(--muted);font-size:13px">Includes an Aadhaar and PAN test-reference step.</p>
+    <button onclick="plan='With PAN';go('personal')">Select Plan</button>
+  </div>
+  <div class="tile" style="border-color:${plan==='Without PAN'?'var(--royal)':'var(--line)'}">
+    <h3>Without PAN Plan</h3>
+    <p style="color:var(--muted);font-size:13px">Includes only an Aadhaar test-reference step.</p>
+    <button onclick="plan='Without PAN';go('personal')">Select Plan</button>
+  </div>
+</div>`,
+
+personal: () => `<h2>Personal Information</h2>${personRows().map(x=>field(x[0],x[1])).join('')}<div class="row">${btn('Back','plan')}${btn('Continue','identity')}</div>`,
+
+identity: () => `<h2>Identity Information (${plan})</h2>${idRows().map(x=>field(x[0],x[1])).join('')}<div class="row">${btn('Back','personal')}${btn('Continue','bank')}</div>`,
+
+bank: () => `<h2>Banking Information <small style="color:var(--muted);font-weight:500">(optional, sample)</small></h2>${bankRows().map(x=>field(x[0],x[1])).join('')}<div class="row">${btn('Back','identity')}<button onclick="bankSkipped=false;go('review')">Continue</button><button class="ghost" style="background:var(--bg);color:var(--text);border:1px solid var(--line)" onclick="bankSkipped=true;go('review')">Skip This Step</button></div>`,
+
+review: () =>
+  section('Selected Plan',[['Plan',plan]],'plan') +
+  section('Personal Information', personRows(), 'personal') +
+  section('Identity Information', idRows(), 'identity') +
+  section('Banking Information', bankSkipped ? [['Banking','Skipped']] : bankRows(), 'bank') +
+  `<div class="row" style="margin-top:24px">${btn('Submit Application','done')}</div>`,
+
+done: () => `<h2>Application Submitted (demo)</h2>${table([
+    ['Application Reference','DEMO-0001'],
+    ['Submission Date', new Date().toLocaleDateString('en-IN')],
+    ['Application Status','Submitted (sample)']
+  ])}<p style="color:var(--muted);font-size:13px;margin-top:10px">This independent demo application does not create a real financial account or wallet.</p><div class="row">${btn('Track Application','track')}</div>`,
+
+track: () => `<h2>Track Application</h2>${field('Application Reference','DEMO-0001')}${table([
+    ['Applicant Name','Sample User'],
+    ['Submission Date', new Date().toLocaleDateString('en-IN')],
+    ['Current Status','Under Review (sample)']
+  ])}`,
+
+about: () => `<img src="${IMG.market}" alt="Representative Indian market street photography" loading="lazy" style="width:100%;height:220px;object-fit:cover;border-radius:16px;margin-bottom:18px;background:var(--navy);color:transparent">
+<h2>About BharatWallet (demo)</h2><p>BharatWallet is an independent, fictional practice project built to demonstrate a premium fintech-style multi-step application flow and admin dashboard UI. It is not affiliated with BharatPe, any bank, or any licensed payment or wallet provider.</p>`,
+
+contact: () => `<h2>Contact Us (demo)</h2><p style="color:var(--muted)">All contact options below are fictional placeholders for this demo and are intentionally non-functional.</p>
+<div class="grid">
+${contactCard(waIcon,'Support Team','Demo Only')}
+${contactCard(waIcon,'Support Team','Demo Only')}
+${contactCard(tgIcon,'Support Team','Demo Only')}
+${contactCard(tgIcon,'Support Team','Demo Only')}
+</div>`,
+
+privacy: () => `<h2>Privacy Policy (demo)</h2><p>This demo page does not collect, store or transmit any personal data. Every field shown throughout the site is pre-filled with locked, fictional sample data.</p>`,
+
+terms: () => `<h2>Terms &amp; Conditions (demo)</h2><p>This website is an independent, fictional demo for design and portfolio purposes only. It does not provide a real wallet, account, or financial service of any kind.</p>`,
+
+admin: () => `
+<div class="dash">
+  <nav class="side">
+    <button onclick="go('admin')">📊 Overview</button>
+    <button onclick="go('admin')">📄 Applications</button>
+    <button onclick="go('chat')">💬 Chat Inbox</button>
+    <button onclick="go('admin')">⚙️ Settings</button>
+  </nav>
+  <div>
+    <h2>Admin Dashboard (sample)</h2>
+    <div class="grid">
+      <div class="tile"><div class="stat">3</div><small>Total Applications</small></div>
+      <div class="tile"><div class="stat">2</div><small>Pending</small></div>
+      <div class="tile"><div class="stat">1</div><small>Completed</small></div>
+      <div class="tile"><div class="stat">1</div><small>New Chat Messages</small></div>
+    </div>
+    <h3 style="margin-top:22px">Applications</h3>
+    ${table([['DEMO-0001','Under Review'],['DEMO-0002','Submitted'],['DEMO-0003','Completed']])}
+    <h3 style="margin-top:22px">Application Details: DEMO-0001 (${plan})</h3>
+    ${table(idRows())}
+    <h3 style="margin-top:22px">Status Chart (sample)</h3>
+    <div class="chart"><div style="height:40%">Review 1</div><div style="height:40%">Submitted 1</div><div style="height:40%">Done 1</div></div>
+  </div>
+</div>`,
+
+chat: () => `<h2>Chat Inbox (demo preview)</h2>
+<div class="tile" style="max-width:420px">
+  <p><b>Visitor:</b> Mera demo status kya hai?</p>
+  <p><b>Admin:</b> Ye sirf ek sample jawab hai — is demo mein koi real messaging nahi hoti.</p>
+</div>`
+};
+
+// ---------- step tracker ----------
+const steps = ['plan','personal','identity','bank','review','done'];
+const stepLabels = ['Plan','Personal','Identity','Review'];
+const stepMap = { plan:0, personal:1, bank:1, identity:2, review:3, done:3 };
+const stepsBar = p => {
+  const n = stepMap[p];
+  if (n === undefined) return '';
+  return `<div class="steps4">${stepLabels.map((l,i)=>`<span class="${i<=n?'on':''}">${i+1}. ${l}</span>`).join('')}</div>`;
+};
+
+// ---------- theme ----------
+(function(){ try { const t = localStorage.getItem('bw_theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch(e){} })();
+function toggleTheme(){
+  const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', cur);
+  try { localStorage.setItem('bw_theme', cur); } catch(e){}
+}
+
+// ---------- toast ----------
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._tt);
+  window._tt = setTimeout(()=> t.classList.remove('show'), 2400);
+}
+
+// ---------- stat counters ----------
+function animateStats(){
+  document.querySelectorAll('.stat[data-to]').forEach(el=>{
+    const to = +el.dataset.to;
+    let n = 0;
+    const t = setInterval(()=>{
+      n += Math.ceil(to/24);
+      if (n >= to){ n = to; clearInterval(t); }
+      el.textContent = n;
+    }, 30);
+  });
+}
+
+// ---------- router ----------
+function go(p){
+  const area = document.getElementById('app');
+  area.innerHTML = '<div class="card"><div class="skel" style="width:55%"></div><div class="skel"></div><div class="skel" style="width:80%"></div></div>';
+  setTimeout(()=>{
+    const bar = stepsBar(p);
+    const n0 = steps.indexOf(p);
+    const prog = n0 < 0 ? '' : `<div class="prog"><i style="width:${(n0+1)/steps.length*100}%"></i></div>`;
+    area.innerHTML = `<div class="card fadeIn">${bar}${prog}${pages[p]()}</div>`;
+    scrollTo(0,0);
+    if (p === 'home') animateStats();
+    if (p === 'done') showToast('Demo application submitted (sample data only)');
+  }, 260);
+}
+go('home');
+</script>
+</body>
+</html>
